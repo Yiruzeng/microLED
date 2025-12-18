@@ -1,0 +1,900 @@
+<script src="https://cdn.tailwindcss.com"></script>
+
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>MicroLED MIP 技術平台戰略計畫</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* CORE SETUP */
+        * { box-sizing: border-box; }
+        body {
+            background-color: #05010a; /* Darker Void */
+            margin: 0;
+            padding: 20px 0;
+            display: grid;
+            gap: 40px;
+            place-items: center;
+            font-family: 'Noto Sans TC', sans-serif;
+            color: #e2e8f0;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background: linear-gradient(135deg, #0f0518 0%, #0f172a 100%);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 0 50px rgba(139, 92, 246, 0.1);
+            display: flex;
+            flex-direction: column;
+            padding: 60px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        /* FLOWING LINES BACKGROUND */
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: 
+                linear-gradient(transparent 95%, rgba(56, 189, 248, 0.03) 95%),
+                linear-gradient(90deg, transparent 95%, rgba(139, 92, 246, 0.03) 95%);
+            background-size: 40px 40px;
+            transform: perspective(500px) rotateX(60deg);
+            z-index: 0;
+            animation: gridMove 20s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes gridMove {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(40px); }
+        }
+
+        /* TYPOGRAPHY */
+        h1, h2, h3 {
+            font-weight: 900; margin: 0; color: #ffffff;
+            letter-spacing: 1px; position: relative; z-index: 2;
+            text-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+        }
+        h1 { font-size: 58px; line-height: 1.2; margin-bottom: 20px; }
+        h2.slide-title { 
+            font-size: 40px; margin-bottom: 40px; 
+            border-left: 6px solid #d946ef; padding-left: 20px; width: 100%;
+            background: linear-gradient(90deg, rgba(217, 70, 239, 0.15), transparent);
+        }
+        h3 { font-size: 24px; color: #38bdf8; margin-bottom: 12px; font-family: 'Orbitron', sans-serif;}
+        p, li {
+            font-size: 20px; line-height: 1.6; color: #cbd5e1;
+            margin-bottom: 15px; position: relative; z-index: 2; font-weight: 300;
+        }
+        ul { padding-left: 25px; margin: 0; }
+
+        /* ACCENTS */
+        .highlight { color: #d946ef; font-weight: 700; text-shadow: 0 0 10px #d946ef; }
+        .highlight-blue { color: #38bdf8; font-weight: 700; text-shadow: 0 0 10px #38bdf8; }
+
+        /* VISUAL ELEMENTS (REPLACING IMAGES) */
+        .visual-box {
+            width: 100%; height: 100%;
+            display: flex; justify-content: center; align-items: center;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 12px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            box-shadow: inset 0 0 30px rgba(139, 92, 246, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* SVG STYLES */
+        svg { width: 100%; height: 100%; }
+        .node { fill: #0f172a; stroke: #38bdf8; stroke-width: 2; }
+        .node-core { fill: #d946ef; filter: drop-shadow(0 0 5px #d946ef); }
+        .link { stroke: rgba(56, 189, 248, 0.4); stroke-width: 1; }
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0% { r: 4; opacity: 1; }
+            100% { r: 12; opacity: 0; }
+        }
+        
+        /* LAYOUTS */
+        .content-area { display: flex; flex-direction: column; flex-grow: 1; justify-content: center; width: 100%; z-index: 2; }
+        .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; height: 100%; align-items: center; }
+        .tiled-content { display: flex; gap: 30px; width: 100%; height: 100%; align-items: stretch; }
+        .tile {
+            flex: 1; background: rgba(30, 41, 59, 0.6); padding: 30px;
+            border-radius: 12px; border: 1px solid rgba(139, 92, 246, 0.3);
+            display: flex; flex-direction: column; align-items: center; text-align: center;
+        }
+        .image-wrapper { width: 100%; height: 400px; border-radius: 12px; overflow: hidden; }
+
+        /* SPECIFIC SLIDE STYLES */
+        .title-bg {
+            position: absolute; top:0; left:0; width:100%; height:100%; z-index: 1;
+            background: radial-gradient(circle at 70% 50%, rgba(139, 92, 246, 0.15), transparent 60%);
+        }
+        .title-layout {
+            text-align: left; z-index: 2; max-width: 900px;
+            background: rgba(19, 6, 35, 0.8); padding: 50px;
+            border-radius: 16px; border: 1px solid rgba(139, 92, 246, 0.4);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        /* Chart */
+        .chart-container {
+            width: 100%; height: 400px; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px;
+            background: rgba(0, 0, 0, 0.3); border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .bar-chart { display: flex; justify-content: space-around; align-items: flex-end; height: 100%; gap: 40px; }
+        .bar-group { display: flex; flex-direction: column; align-items: center; width: 15%; height: 100%; justify-content: flex-end; }
+        .bar { width: 100%; background: linear-gradient(to top, #7c3aed, #d946ef); border-radius: 8px 8px 0 0; position: relative; box-shadow: 0 0 20px rgba(217, 70, 239, 0.3); }
+        .bar-value { margin-bottom: 10px; font-weight: 700; color: #38bdf8; font-family: 'Orbitron'; }
+        .bar-label { margin-top: 15px; font-weight: 600; color: #fff; }
+
+        /* Timeline */
+        .timeline-layout { display: flex; justify-content: space-between; position: relative; margin-top: 40px; padding: 0 20px; }
+        .timeline-line { position: absolute; top: 20px; left: 0; width: 100%; height: 4px; background: rgba(255, 255, 255, 0.1); z-index: 0; }
+        .timeline-item { position: relative; z-index: 1; text-align: center; width: 22%; }
+        .timeline-dot { width: 44px; height: 44px; background: #0b0216; border: 4px solid #38bdf8; border-radius: 50%; margin: 0 auto 20px; box-shadow: 0 0 15px rgba(56, 189, 248, 0.6); }
+
+        .bleed-content { padding: 60px; display: flex; flex-direction: column; justify-content: center; height: 100%; z-index: 2; }
+        .bleed-visual { position: absolute; right: 0; top: 0; width: 50%; height: 100%; opacity: 0.8; mask-image: linear-gradient(to right, transparent, black); }
+
+/* 導覽按鈕樣式 - 科技感毛玻璃 */
+.mobile-nav {
+    position: fixed;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 1000;
+}
+
+.nav-btn {
+    background: rgba(139, 92, 246, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(139, 92, 246, 0.5);
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+    transition: all 0.3s ease;
+    -webkit-tap-highlight-color: transparent; /* 移除手機點擊藍框 */
+}
+
+.nav-btn:active {
+    transform: scale(0.9);
+    background: rgba(217, 70, 239, 0.4);
+}
+
+.page-indicator {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(15, 23, 42, 0.6);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-family: 'Orbitron';
+    font-size: 14px;
+    color: #38bdf8;
+    z-index: 1000;
+}
+    </style>
+</head>
+<body>
+<!-- javascript for slide navigation -->
+<script>
+    // 1. 初始化變數 (宣告但不立即賦值)
+    let currentSlide = 0;
+    let slides = [];
+    let indicator = null;
+
+    // 2. 核心切換邏輯
+    function showSlide(index) {
+        // 確保索引循環（最後一頁跳回第一頁，或第一頁跳回最後一頁）
+        if (index >= slides.length) {
+            currentSlide = 0;
+        } else if (index < 0) {
+            currentSlide = slides.length - 1;
+        } else {
+            currentSlide = index;
+        }
+
+        // 隱藏所有投影片，只顯示當前頁面
+        slides.forEach((slide, i) => {
+            slide.style.display = (i === currentSlide) ? 'flex' : 'none';
+        });
+
+        // 更新右上角的頁碼指示器 (如果有該元件的話)
+        if (indicator) {
+            indicator.innerText = `${String(currentSlide + 1).padStart(2, '0')} / ${slides.length}`;
+        }
+        
+        // 切換後自動回到頂部，避免長頁面跑位
+        window.scrollTo(0, 0);
+    }
+
+    // 3. 提供給按鈕呼叫的函式
+    function changeSlide(step) {
+        showSlide(currentSlide + step);
+    }
+
+    // 4. 初始化顯示第一張 (DOM 加載完成後執行)
+    document.addEventListener('DOMContentLoaded', () => {
+        // 在 DOM 加載完成後才獲取元素
+        slides = document.querySelectorAll('.slide-container');
+        indicator = document.getElementById('pageIdx');
+        showSlide(0);
+        
+        // 4a. 鍵盤控制 (左右鍵、空白鍵)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                changeSlide(1);
+            } else if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            }
+        });
+
+        // 4b. 手機手勢滑動支援 (Swipe)
+        let touchstartX = 0;
+        let touchendX = 0;
+        
+        document.addEventListener('touchstart', e => {
+            touchstartX = e.changedTouches[0].screenX;
+        }, {passive: true});
+
+        document.addEventListener('touchend', e => {
+            touchendX = e.changedTouches[0].screenX;
+            handleGesture();
+        }, {passive: true});
+
+        function handleGesture() {
+            if (touchstartX - touchendX > 50) {
+                changeSlide(1);  // 向左滑 -> 下一頁
+            } else if (touchendX - touchstartX > 50) {
+                changeSlide(-1); // 向右滑 -> 上一頁
+            }
+        }
+    });
+</script>
+
+
+
+
+<!-- Slide 1: Title -->
+<div class="slide-container" id="slide1">
+    <div class="title-bg">
+        <!-- Abstract Tech Background SVG -->
+        <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+            <defs>
+                <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(56, 189, 248, 0.1)" stroke-width="1"/>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#grid)" />
+            <circle cx="600" cy="300" r="150" fill="rgba(139, 92, 246, 0.1)" filter="blur(40px)" />
+        </svg>
+    </div>
+    <div class="content-area">
+        <div class="title-layout">
+            <h3 style="color: #38bdf8; letter-spacing: 3px;">BUSINESS PLAN 2025</h3>
+            <h1 style="margin-bottom: 30px;">MicroLED MIP<br>技術平台戰略計畫</h1>
+            <p style="font-size: 26px; max-width: 700px; color: #e2e8f0; border-left: 4px solid #d946ef; padding-left: 20px;">2026下代世代顯示產業核心技術展示</p>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 2: Vision -->
+<div class="slide-container" id="slide2">
+    <h2 class="slide-title">願景：從製造商轉型為平台擁有者</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <h3>拒絕紅海競爭</h3>
+                <p>在傳統 LED 產業，利潤往往被重資產工廠（如磊晶、封裝）的折舊稀釋。我們拒絕這種「拚產能、殺價格」的重資產擴張模式。</p>
+                <br>
+                <h3>技術平台戰略</h3>
+                <p>我們的目標是成為 <span class="highlight">MIP 核心技術平台商</span>。透過掌握設計、材料與 IP，我們將對下游品牌廠（如 Samsung, Sony）擁有實質的定價權。</p>
+            </div>
+            <div class="visual-box">
+                <!-- SVG: Platform Strategy Network Nodes -->
+                <svg viewBox="0 0 400 300">
+                    <!-- Links -->
+                    <line x1="200" y1="150" x2="100" y2="80" class="link" />
+                    <line x1="200" y1="150" x2="300" y2="80" class="link" />
+                    <line x1="200" y1="150" x2="100" y2="220" class="link" />
+                    <line x1="200" y1="150" x2="300" y2="220" class="link" />
+                    <line x1="100" y1="80" x2="50" y2="50" class="link" />
+                    <line x1="300" y1="80" x2="350" y2="50" class="link" />
+                    
+                    <!-- Central Node (Platform) -->
+                    <circle cx="200" cy="150" r="30" class="node" fill="#0f172a" />
+                    <circle cx="200" cy="150" r="10" class="node-core" fill="#d946ef" />
+                    <text x="200" y="155" text-anchor="middle" fill="#fff" font-size="10" font-family="Orbitron" dy="25">Core Platform</text>
+                    
+                    <!-- Satellite Nodes -->
+                    <circle cx="100" cy="80" r="15" class="node" />
+                    <text x="100" y="75" text-anchor="middle" fill="#38bdf8" font-size="8" dy="-20">Materials</text>
+                    
+                    <circle cx="300" cy="80" r="15" class="node" />
+                    <text x="300" y="75" text-anchor="middle" fill="#38bdf8" font-size="8" dy="-20">Design</text>
+                    
+                    <circle cx="100" cy="220" r="15" class="node" />
+                    <text x="100" y="225" text-anchor="middle" fill="#38bdf8" font-size="8" dy="25">Yield</text>
+                    
+                    <circle cx="300" cy="220" r="15" class="node" />
+                    <text x="300" y="225" text-anchor="middle" fill="#38bdf8" font-size="8" dy="25">IP</text>
+
+                    <!-- Pulse Effect -->
+                    <circle cx="200" cy="150" r="10" fill="none" stroke="#d946ef" stroke-width="2" class="pulse" />
+                </svg>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 3: Control Points -->
+<div class="slide-container" id="slide3">
+    <h2 class="slide-title">戰略核心：四大生死控制點</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <i class="fa-solid fa-layer-group" style="font-size: 48px; color: #38bdf8; margin-bottom: 20px;"></i>
+                <h3>結構設計權</h3>
+                <p>掌握 RDL 線路設計與銅製程。將半導體規格引入顯示業，決定組裝標準。</p>
+            </div>
+            <div class="tile">
+                <i class="fa-solid fa-vial" style="font-size: 48px; color: #d946ef; margin-bottom: 20px;"></i>
+                <h3>關鍵材料體系</h3>
+                <p>獨佔規格定義權。指定使用特定 COC 膠材、轉移膜與介電層。</p>
+            </div>
+            <div class="tile">
+                <i class="fa-solid fa-chart-line" style="font-size: 48px; color: #38bdf8; margin-bottom: 20px;"></i>
+                <h3>良率模型</h3>
+                <p>良率即成本。掌握雷射巨量轉移與缺陷修補的關鍵參數 Know-how。</p>
+            </div>
+            <div class="tile">
+                <i class="fa-solid fa-shield-halved" style="font-size: 48px; color: #d946ef; margin-bottom: 20px;"></i>
+                <h3>IP 專利包裹</h3>
+                <p>建立不可繞過的專利壁壘，涵蓋材料、設備與封裝技術。</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 4: Physical Limits -->
+<div class="slide-container" id="slide4">
+    <h2 class="slide-title">成本物理學：MicroLED 的微縮優勢</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div class="visual-box">
+                 <!-- SVG: MicroLED Chip Scaling -->
+                 <svg viewBox="0 0 400 400">
+                    <defs>
+                        <pattern id="miniGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                            <rect width="35" height="35" fill="none" stroke="#334155" stroke-width="1"/>
+                        </pattern>
+                        <pattern id="microGrid" width="10" height="10" patternUnits="userSpaceOnUse">
+                            <rect width="8" height="8" fill="#38bdf8" fill-opacity="0.3"/>
+                        </pattern>
+                    </defs>
+                    
+                    <!-- Background Wafer -->
+                    <circle cx="200" cy="200" r="180" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+                    
+                    <!-- MiniLED Representation (Left Half) -->
+                    <path d="M 200 20 L 200 380 A 180 180 0 0 0 200 20" fill="url(#miniGrid)" opacity="0.5"/>
+                    <text x="100" y="200" fill="#94a3b8" font-size="14" text-anchor="middle">MiniLED</text>
+                    
+                    <!-- MicroLED Representation (Right Half) -->
+                    <path d="M 200 20 L 200 380 A 180 180 0 0 1 200 20" fill="url(#microGrid)"/>
+                    <text x="300" y="200" fill="#fff" font-size="14" text-anchor="middle" font-weight="bold">MicroLED</text>
+                    
+                    <!-- Zoom Effect -->
+                    <circle cx="300" cy="200" r="60" fill="none" stroke="#d946ef" stroke-width="2" />
+                    <line x1="300" y1="260" x2="350" y2="350" stroke="#d946ef" stroke-width="1" />
+                    <text x="350" y="370" fill="#d946ef" font-size="12">56x Density</text>
+                </svg>
+            </div>
+            <div>
+                <h3>晶片微縮定律 (Scaling Law)</h3>
+                <p>MicroLED 取代 MiniLED 是基於物理極限的必然性，而非行銷話術。</p>
+                <ul>
+                    <li><strong>MiniLED (75x150um)：</strong> 每片晶圓產出 80 萬顆。</li>
+                    <li><strong>甜蜜點 (20x40um)：</strong> 產出 1,125 萬顆 (成本減半)。</li>
+                    <li><strong><span class="highlight">結構性破壞點 (10x20um)：</span></strong> 產出 <span class="highlight-blue">4,500 萬顆</span>。</li>
+                </ul>
+                <p class="highlight" style="margin-top: 20px;">單片產出量是傳統 0306 MiniLED 的 56 倍。</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 5: Pricing Strategy -->
+<div class="slide-container" id="slide5">
+    <h2 class="slide-title">激進定價戰略 (TCO 黃金交叉)</h2>
+    <div class="content-area">
+        <div class="chart-container">
+            <svg class="area-chart-svg" viewBox="0 0 800 300">
+                <line x1="50" y1="250" x2="750" y2="250" class="grid-line" />
+                <line x1="50" y1="50" x2="750" y2="50" class="grid-line" />
+                <!-- Area -->
+                <path d="M 50 50 L 225 100 L 400 150 L 575 200 L 750 250 L 750 280 L 50 280 Z" class="area-fill" />
+                <!-- Line -->
+                <polyline points="50,50 225,100 400,150 575,200 750,250" class="line-stroke" />
+                <!-- Points -->
+                <circle cx="50" cy="50" r="6" fill="#38bdf8" />
+                <circle cx="225" cy="100" r="6" fill="#38bdf8" />
+                <circle cx="400" cy="150" r="6" fill="#38bdf8" />
+                <circle cx="575" cy="200" r="6" fill="#38bdf8" />
+                <circle cx="750" cy="250" r="6" fill="#38bdf8" />
+                <!-- Labels -->
+                <text x="50" y="280" class="axis-text" text-anchor="middle">2026</text>
+                <text x="225" y="280" class="axis-text" text-anchor="middle">2027</text>
+                <text x="400" y="280" class="axis-text" text-anchor="middle">2028</text>
+                <text x="575" y="280" class="axis-text" text-anchor="middle">2029</text>
+                
+                <text x="50" y="40" class="axis-text" fill="#fff" text-anchor="middle">10 RMB</text>
+                <text x="225" y="90" class="axis-text" fill="#fff" text-anchor="middle">7.5 RMB</text>
+                <text x="400" y="140" class="axis-text" fill="#fff" text-anchor="middle">5.0 RMB</text>
+                <text x="575" y="190" class="axis-text" fill="#fff" text-anchor="middle">3.7 RMB</text>
+            </svg>
+            <p style="text-align: center; font-style: italic; color: #94a3b8; margin-top: 10px;">每千畫素價格 (RMB) 跌破 MiniLED 成本防線路徑圖。</p>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 6: Tech Deep Dive -->
+<div class="slide-container" id="slide6">
+    <div class="section-title-layout">
+        <div>
+            <h3 style="color: #a855f7;">TECHNOLOGY & PRODUCTION</h3>
+            <hr>
+            <h1>半導體製程引入顯示業</h1>
+            <p>透過先進封裝技術 (MIP) 構建技術護城河</p>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 7: Process 1 (COC) -->
+<div class="slide-container" id="slide7">
+    <h2 class="slide-title">關鍵製程一：COC (晶片 Micro 化)</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <ul>
+                    <li><strong>雷射剝離 (LLO)：</strong> 使用 266nm DPSS 雷射氣化 GaN 介面，將晶片從藍寶石基板轉移。</li>
+                    <li><strong>關鍵材料控制：</strong> 使用高耐熱 COC 暫時接著膠 (HD3007)，確保精準解鍵合。</li>
+                    <li><strong>殘留清洗：</strong> 使用 18.5% HCl 化學液清洗鎵 (Ga) 殘留，確保電性接觸完美。</li>
+                </ul>
+            </div>
+            <div class="visual-box">
+                <!-- SVG: Laser LLO Process -->
+                <svg viewBox="0 0 400 300">
+                    <!-- Base -->
+                    <rect x="50" y="200" width="300" height="20" fill="#334155" />
+                    <text x="200" y="240" text-anchor="middle" fill="#94a3b8" font-size="10">Sapphire Substrate</text>
+                    
+                    <!-- Chips -->
+                    <rect x="60" y="180" width="30" height="20" fill="#38bdf8" />
+                    <rect x="100" y="180" width="30" height="20" fill="#38bdf8" />
+                    <rect x="140" y="180" width="30" height="20" fill="#38bdf8" />
+                    <rect x="180" y="180" width="30" height="20" fill="#38bdf8" />
+                    
+                    <!-- Laser Beam -->
+                    <line x1="155" y1="50" x2="155" y2="180" stroke="#d946ef" stroke-width="4" stroke-linecap="round" class="pulse" />
+                    <polygon points="150,180 160,180 155,190" fill="#fff" />
+                    
+                    <!-- Gas Effect -->
+                    <circle cx="155" cy="180" r="10" fill="none" stroke="#fff" stroke-width="1" opacity="0.5">
+                        <animate attributeName="r" from="5" to="20" dur="1s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" from="1" to="0" dur="1s" repeatCount="indefinite"/>
+                    </circle>
+                </svg>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 8: Process 2 (RDL) -->
+<div class="slide-container" id="slide8">
+    <div class="content-area two-column">
+        <div>
+            <h2 style="font-size: 40px; margin-bottom: 20px;">關鍵製程二：RDL (核心 IP)</h2>
+            <p>MIP 的「脊椎」。利用半導體黃光微影製程。</p>
+            <ul>
+                <li><strong>種子層 (Seed Layer)：</strong> 濺鍍 Ti/Cu。</li>
+                <li><strong>黃光微影：</strong> 使用曝光機 (Stepper) 定義精細線路 (< 10um)。</li>
+                <li><strong>銅電鍍：</strong> 建立高導電率傳輸通道。</li>
+                <li><strong>保護層：</strong> PSPI 絕緣層確保高信賴性。</li>
+            </ul>
+            <p class="highlight">這將顯示元件轉化為半導體封裝體。</p>
+        </div>
+        <div class="visual-box" style="background: linear-gradient(45deg, rgba(234, 179, 8, 0.1), rgba(15, 23, 42, 0.9));">
+            <!-- CSS: Yellow Room Abstract -->
+            <svg viewBox="0 0 400 400">
+                <defs>
+                    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.8"/>
+                        <stop offset="100%" stop-color="#b45309" stop-opacity="0.2"/>
+                    </linearGradient>
+                </defs>
+                <rect width="100%" height="100%" fill="none" />
+                <!-- Circuit Pattern -->
+                <path d="M 50 200 L 150 200 L 150 100 L 250 100 L 250 300 L 350 300" stroke="url(#goldGradient)" stroke-width="4" fill="none"/>
+                <circle cx="50" cy="200" r="5" fill="#fbbf24"/>
+                <circle cx="350" cy="300" r="5" fill="#fbbf24"/>
+                
+                <text x="200" y="350" text-anchor="middle" fill="#fbbf24" font-family="Orbitron" font-size="14">Lithography Process</text>
+            </svg>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 9: Process 3 (Assembly) -->
+<div class="slide-container" id="slide9">
+    <h2 class="slide-title">關鍵製程三：組裝與巨量轉移</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div class="visual-box">
+                <!-- SVG: Assembly Stack -->
+                <svg viewBox="0 0 400 300">
+                    <!-- PCB -->
+                    <rect x="50" y="220" width="300" height="10" fill="#1e293b" stroke="#334155"/>
+                    <!-- Solder -->
+                    <circle cx="100" cy="220" r="4" fill="#94a3b8"/>
+                    <circle cx="200" cy="220" r="4" fill="#94a3b8"/>
+                    <circle cx="300" cy="220" r="4" fill="#94a3b8"/>
+                    <!-- Chips dropping -->
+                    <rect x="190" y="100" width="20" height="20" fill="#d946ef">
+                        <animate attributeName="y" from="50" to="200" dur="2s" repeatCount="indefinite" />
+                        <animate attributeName="opacity" values="0;1;1;0" dur="2s" repeatCount="indefinite" />
+                    </rect>
+                    <!-- Laser guide -->
+                    <line x1="200" y1="20" x2="200" y2="100" stroke="#38bdf8" stroke-dasharray="4"/>
+                </svg>
+            </div>
+            <div>
+                <ul>
+                    <li><strong>雷射巨量轉移：</strong> 將 RGB 晶片從 COC 精準打入 COT 基板。</li>
+                    <li><strong>共金鍵合 (Eutectic Bonding)：</strong> 真空迴焊製程，連接晶片電極與 RDL。</li>
+                    <li><strong>100% 全檢：</strong> 進行完整的電性測試與分選。</li>
+                    <li><strong>零壞點出貨：</strong> 在出貨前徹底解決傳統 COB 維修困難的痛點。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 10: 56x Output -->
+<div class="slide-container" id="slide10">
+    <h2 class="slide-title">微縮化的力量</h2>
+    <div class="content-area">
+        <div class="highlight-numbers-layout">
+            <div class="number-block">
+                <div class="number">10um</div>
+                <div class="number-label">晶片尺寸 (2028)</div>
+            </div>
+            <div class="number-block">
+                <div class="number">56x</div>
+                <div class="number-label">晶圓產出倍數</div>
+            </div>
+            <div class="number-block">
+                <div class="number">99%</div>
+                <div class="number-label">成本下降潛力</div>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 40px;">與標準 0306 MiniLED 相比，物理極限的突破將徹底粉碎成本底線。</p>
+    </div>
+</div>
+
+<!-- Slide 11: Business Model -->
+<div class="slide-container" id="slide11">
+    <h2 class="slide-title">商業模式演化路徑</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <h3>階段 A：產品銷售</h3>
+                <p class="highlight">2026 - 2027</p>
+                <p><strong>聯合開發 + 核心供貨</strong></p>
+                <p style="font-size: 16px;">市場破冰。提供 MIP 封裝體與 NRE 服務，解決品牌痛點，建立示範案例。</p>
+            </div>
+            <div class="tile" style="border-color: #d946ef; background: rgba(30, 41, 59, 0.8);">
+                <h3>階段 B：IP 授權</h3>
+                <p class="highlight">2027 - 2029</p>
+                <p><strong>Turnkey 技轉 + 擴張</strong></p>
+                <p style="font-size: 16px;">指數級擴張。授權製程參數與設備方案給面板廠。無須重資產即可賺取 NRE 與權利金。</p>
+            </div>
+            <div class="tile">
+                <h3>階段 C：材料獨佔</h3>
+                <p class="highlight">2028+</p>
+                <p><strong>關鍵耗材供應</strong></p>
+                <p style="font-size: 16px;">長尾獲利。所有授權廠必須採購經認證的材料（RDL 載板、光阻、膠材）。</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 12: Market Roadmap -->
+<div class="slide-container" id="slide12">
+    <h2 class="slide-title">市場切入藍圖</h2>
+    <div class="content-area">
+        <div class="timeline-layout">
+            <div class="timeline-line"></div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>2026</h3>
+                    <p><strong>指揮中心</strong></p>
+                    <p style="font-size: 16px;">高端直顯 (dvLED)。解決維修成本與散熱問題。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>2027</h3>
+                    <p><strong>AIO 會議一體機</strong></p>
+                    <p style="font-size: 16px;">企業與教育市場。高度兼容 SMT 製程。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>2028</h3>
+                    <p><strong>旗艦顯示 >100"</strong></p>
+                    <p style="font-size: 16px;">豪宅與車載。極致黑位表現。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>2029+</h3>
+                    <p><strong>消費性市場</strong></p>
+                    <p style="font-size: 16px;">NB / Monitor。無光暈、像素級控光。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 13: CapEx -->
+<div class="slide-container" id="slide13">
+    <h2 class="slide-title">資本支出戰略 (2026-2028)</h2>
+    <div class="content-area">
+        <div class="bar-chart">
+            <div class="bar-group">
+                <div class="bar-value">2.63億</div>
+                <div class="bar" style="height: 15%;"></div>
+                <div class="bar-label">2026</div>
+            </div>
+            <div class="bar-group">
+                <div class="bar-value">7.01億</div>
+                <div class="bar" style="height: 35%;"></div>
+                <div class="bar-label">2027</div>
+            </div>
+            <div class="bar-group">
+                <div class="bar-value">19.57億</div>
+                <div class="bar" style="height: 100%;"></div>
+                <div class="bar-label">2028</div>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 20px;">透過三年的戰略投資 (NTD)，換取未來的材料定義權。2028 年為量產爆發期。</p>
+    </div>
+</div>
+
+<!-- Slide 14: Cost Structure -->
+<div class="slide-container" id="slide14">
+    <h2 class="slide-title">單位成本結構性破壞</h2>
+    <div class="content-area">
+        <div class="bar-chart">
+            <div class="bar-group" style="width: 25%;">
+                <div class="bar-value">19.76</div>
+                <div class="bar" style="height: 100%; background: #475569;"></div>
+                <div class="bar-label">2026 (NTD/kpixel)</div>
+            </div>
+            <div class="bar-group" style="width: 25%;">
+                <div class="bar-value">15.57</div>
+                <div class="bar" style="height: 78%; background: #475569;"></div>
+                <div class="bar-label">2027</div>
+            </div>
+            <div class="bar-group" style="width: 25%;">
+                <div class="bar-value highlight" style="font-size: 32px;">3.14</div>
+                <div class="bar" style="height: 16%; background: #d946ef; box-shadow: 0 0 25px rgba(217, 70, 239, 0.6);"></div>
+                <div class="bar-label">2028</div>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 20px;">驅動力：晶片微縮 (材料成本從 12.7 降至 2.68) 與良率成熟。</p>
+    </div>
+</div>
+
+<!-- Slide 15: Financials -->
+<div class="slide-container" id="slide15">
+    <h2 class="slide-title">財務預測：經營槓桿展現</h2>
+    <div class="content-area">
+        <div class="chart-container">
+            <svg class="area-chart-svg" viewBox="0 0 800 300">
+                <line x1="50" y1="250" x2="750" y2="250" class="grid-line" />
+                <line x1="50" y1="50" x2="750" y2="50" class="grid-line" />
+                
+                <!-- Revenue Area -->
+                <path d="M 50 240 L 280 210 L 750 20 L 750 250 L 50 250 Z" class="area-fill" />
+                <polyline points="50,240 280,210 750,20" class="line-stroke" />
+                
+                <!-- Profit Area (lower) -->
+                <path d="M 50 248 L 280 235 L 750 100 L 750 250 L 50 250 Z" class="profit-fill" />
+                <polyline points="50,248 280,235 750,100" class="profit-stroke" />
+
+                <!-- Data Points -->
+                <text x="50" y="270" class="axis-text" text-anchor="middle">2026</text>
+                <text x="280" y="270" class="axis-text" text-anchor="middle">2027</text>
+                <text x="750" y="270" class="axis-text" text-anchor="middle">2028</text>
+
+                <text x="200" y="100" fill="#38bdf8" font-size="20">營收: 157.2 億</text>
+                <text x="450" y="150" fill="#d946ef" font-size="20">淨利: 88.8 億</text>
+            </svg>
+        </div>
+        <p style="text-align: center;">2028 淨利率： <span class="highlight">56.5%</span> (極致的經營槓桿效應)</p>
+    </div>
+</div>
+
+<!-- Slide 16: Non-Display Apps -->
+<div class="slide-container" id="slide16">
+    <h2 class="slide-title">隱藏價值：非顯示應用潛力</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="visual-box" style="margin-bottom: 20px; height: 180px;">
+                     <!-- SVG: AR Glasses -->
+                     <svg viewBox="0 0 100 60">
+                         <path d="M 10 20 Q 30 20 40 30 Q 50 40 60 30 Q 70 20 90 20" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                         <rect x="15" y="20" width="25" height="15" rx="5" fill="none" stroke="#38bdf8"/>
+                         <rect x="60" y="20" width="25" height="15" rx="5" fill="none" stroke="#38bdf8"/>
+                     </svg>
+                </div>
+                <h3>AR / 智慧眼鏡</h3>
+                <p>低藍光、高亮度 (>2000 nits)，滿足戶外可視性需求。</p>
+            </div>
+            <div class="tile">
+                <div class="visual-box" style="margin-bottom: 20px; height: 180px;">
+                    <!-- SVG: Sensing -->
+                    <svg viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="10" fill="#d946ef"/>
+                        <circle cx="50" cy="50" r="20" fill="none" stroke="#d946ef" opacity="0.5"/>
+                        <circle cx="50" cy="50" r="30" fill="none" stroke="#d946ef" opacity="0.3"/>
+                        <line x1="50" y1="50" x2="80" y2="20" stroke="#38bdf8" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h3>3D 感測 / ToF</h3>
+                <p>奈米秒級脈衝寬度。應用於車載與工業機器視覺。</p>
+            </div>
+            <div class="tile">
+                <div class="visual-box" style="margin-bottom: 20px; height: 180px;">
+                    <!-- SVG: Medical -->
+                    <svg viewBox="0 0 100 100">
+                        <path d="M 20 50 L 30 50 L 40 20 L 50 80 L 60 40 L 70 50 L 80 50" fill="none" stroke="#10b981" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h3>醫療生物感測</h3>
+                <p>高精準波長控制，應用於血氧監測與內視鏡照明。</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 17: Materials Revenue -->
+<div class="slide-container" id="slide17">
+    <h2 class="slide-title">重複性營收模型 (材料供應)</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div>
+                <h3>戰略邏輯</h3>
+                <p>我們販售「印表機」(製程 IP)，然後持續販售「墨水」(材料)。所有授權工廠都必須購買我們認證的材料。</p>
+            </div>
+            <div>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="border-bottom: 1px solid rgba(255,255,255,0.1); padding: 10px 0;">
+                        <span class="highlight-blue">COT Film (轉移膜)：</span> 5.66億 /年 (高頻耗材)
+                    </li>
+                    <li style="border-bottom: 1px solid rgba(255,255,255,0.1); padding: 10px 0;">
+                        <span class="highlight-blue">PSPI (光阻)：</span> 1.27億 /年 (高毛利)
+                    </li>
+                    <li style="border-bottom: 1px solid rgba(255,255,255,0.1); padding: 10px 0;">
+                        <span class="highlight-blue">COC 膠材：</span> 3500萬 /年
+                    </li>
+                </ul>
+                <p class="highlight" style="text-align: right; font-size: 24px; margin-top: 20px;">潛在產值：約 9 億新台幣 / 年</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 18: Patent Moat -->
+<div class="slide-container" id="slide18">
+    <h2 class="slide-title">七大專利護城河</h2>
+    <div class="content-area">
+        <div class="two-column">
+             <div>
+                <ul class="fa-ul">
+                    <li><span class="fa-li"><i class="fa-solid fa-lock highlight"></i></span><strong>1. 晶片保護：</strong> 結構穩定性設計。</li>
+                    <li><span class="fa-li"><i class="fa-solid fa-lock highlight"></i></span><strong>2. 電極與焊接：</strong> 3D 結構配置。</li>
+                    <li><span class="fa-li"><i class="fa-solid fa-lock highlight"></i></span><strong>3. 垂直晶片製程：</strong> 高密度排列技術。</li>
+                    <li><span class="fa-li"><i class="fa-solid fa-lock highlight"></i></span><strong>4. 巨量轉移：</strong> 流程與對位設計。</li>
+                </ul>
+            </div>
+            <div>
+                <ul class="fa-ul">
+                    <li><span class="fa-li"><i class="fa-solid fa-lock highlight"></i></span><strong>5. Pitch 調整：</strong> COC 轉 COT 技術。</li>
+                    <li><span class="fa-li"><i class="fa-solid fa-lock highlight"></i></span><strong>6. RDL 修補：</strong> 先進封裝修補專利。</li>
+                    <li><span class="fa-li"><i class="fa-solid fa-lock highlight"></i></span><strong>7. 模組拼接：</strong> 系統整合方案。</li>
+                </ul>
+                <p class="highlight" style="margin-top: 20px;">總計 86+ 件關鍵專利，覆蓋完整產業鏈。</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 19: Patent Valuation -->
+<div class="slide-container" id="slide19">
+    <h2 class="slide-title">IP 資產估值</h2>
+    <div class="content-area">
+        <div class="highlight-numbers-layout">
+            <div class="number-block">
+                <div class="number">30億</div>
+                <div class="number-label">潛在估值 (RMB)</div>
+            </div>
+             <div class="number-block">
+                <div class="number">3x</div>
+                <div class="number-label">公司估值乘數</div>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 30px;">技術替代門檻 (Replacement Cost) > 20 億人民幣</p>
+    </div>
+</div>
+
+<!-- Slide 20: Conclusion -->
+<div class="slide-container" id="slide20">
+    <div class="content-area">
+        <div class="title-bg">
+            <!-- Reuse Slide 1 Background -->
+            <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+                <rect width="100%" height="100%" fill="#0b0216" />
+                <circle cx="400" cy="300" r="200" fill="rgba(217, 70, 239, 0.1)" filter="blur(60px)" />
+            </svg>
+        </div>
+        <div style="background: rgba(11, 2, 22, 0.9); padding: 50px; border-radius: 16px; border: 1px solid #d946ef; max-width: 900px; margin: 0 auto; text-align: center; backdrop-filter: blur(10px); position: relative; z-index: 2;">
+            <h1 style="font-size: 50px; color: #fff;">唯一的答案</h1>
+            <p style="font-size: 24px;">2026: 最好的規格<br>2027: 合理的選擇<br><span class="highlight" style="font-size: 32px; color: #d946ef;">2028: 唯一的答案</span></p>
+            <hr style="border-color: #38bdf8; margin: 30px auto; width: 50%; box-shadow: 0 0 10px #38bdf8;">
+            <p>掌握未來十年顯示材料定義權的戰略機會。</p>
+        </div>
+    </div>
+</div>
+
+
+<div class="page-indicator" id="pageIdx">01 / 20</div>
+
+<nav class="mobile-nav">
+    <button class="nav-btn" onclick="changeSlide(-1)">
+        <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <button class="nav-btn" onclick="changeSlide(1)">
+        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+</nav>
+</body>
+</html>
